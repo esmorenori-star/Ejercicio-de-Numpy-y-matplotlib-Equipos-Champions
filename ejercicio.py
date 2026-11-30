@@ -1,4 +1,5 @@
 import numpy as np
+import matplotlib.pyplot as plt
 
 lectura_num = np.loadtxt( #----LECTURA DE ARCHIVO
     "equiposChampions.csv",
@@ -46,3 +47,20 @@ np.savetxt(
     header="Equipo,país,puntos,diferencia de goles",
     comments=""
 )
+
+
+#---CREACIÓN Y EXPORTACIÓN DE GRÁFICA
+rgb_255 = (146, 15, 229)
+rgba_norm = (rgb_255[0]/255, rgb_255[1]/255, rgb_255[2]/255, 0.6)
+nom_equipos=lectura_char[:,0]
+plt.bar(nom_equipos,puntos, color=rgba_norm)
+
+plt.title("Gráfica comparativa de equipos")
+plt.xlabel("Equipos")
+plt.ylabel("Puntos")
+plt.xticks(rotation=45, ha="right")
+plt.savefig("./grafica_comparativa.png",
+    dpi=300, #Resolución del gráfico
+    bbox_inches="tight")
+
+plt.show()
