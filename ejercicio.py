@@ -28,7 +28,7 @@ goles_contra= lectura_num[:,4]
 
 puntos=(ganados*3) + (empatados)
 dif_goles=goles_favor-goles_contra
-print(dif_goles)
+
 
 
 #---ESCRITURA DE ARCHIVO
@@ -42,7 +42,7 @@ np.savetxt(
     "tabla_posiciones.csv",
     tabla_datos,    
     delimiter=",",
-    fmt=["%s","%s","%d","%d"],
-    header="Equipo, país, puntos, diferencia de goles",
+    fmt="%s",
+    header="Equipo,país,puntos,diferencia de goles",
     comments=""
 )
